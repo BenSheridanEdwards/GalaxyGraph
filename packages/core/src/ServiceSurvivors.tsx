@@ -18,6 +18,22 @@ export default function ServiceSurvivors({ svc }: Props) {
 
   const total = groups.reduce((n, g) => n + g.survivors.length, 0);
   if (total === 0) {
+    // Only claim a clean service when the report actually scored it and nothing survived.
+    const stats = MUTATION.services[svc];
+    if (!stats || stats.total === 0) {
+      return (
+        <div data-testid="service-survivors-no-data" className="muted" style={{ marginTop: 14, fontSize: 12 }}>
+          No mutation data for this service.
+        </div>
+      );
+    }
+    if (stats.survived > 0) {
+      return (
+        <div data-testid="service-survivors-unlisted" style={{ marginTop: 14, color: "#ff7043", fontSize: 12, fontWeight: 500 }}>
+          {stats.survived} {stats.survived === 1 ? "mutation was" : "mutations were"} missed; the report does not list where.
+        </div>
+      );
+    }
     return (
       <div
         data-testid="service-survivors-clean"
