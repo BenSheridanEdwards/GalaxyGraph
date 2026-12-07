@@ -41,7 +41,7 @@ Galaxy Graph turns those signals into a navigable architecture map. Core renderi
 
 ```bash
 git clone https://github.com/BenSheridanEdwards/GalaxyGraph.git
-cd galaxy-graph
+cd GalaxyGraph
 npm ci
 npm run build
 npm test
